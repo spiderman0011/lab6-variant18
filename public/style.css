@@ -1,0 +1,223 @@
+:root {
+  --bg: #0f172a;
+  --bg-soft: #f8fafc;
+  --text: #0f172a;
+  --text-light: #e2e8f0;
+  --primary: #2563eb;
+  --primary-dark: #1d4ed8;
+  --border: #e2e8f0;
+  --card: #ffffff;
+  --success-bg: #ecfdf5;
+  --success-text: #166534;
+  --error-bg: #fef2f2;
+  --error-text: #b91c1c;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--text);
+  background: #ffffff;
+}
+
+.container {
+  width: min(1120px, calc(100% - 32px));
+  margin: 0 auto;
+}
+
+.hero {
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  color: var(--text-light);
+  padding: 72px 0;
+}
+
+.hero__content {
+  display: grid;
+  grid-template-columns: 1.35fr 0.85fr;
+  gap: 24px;
+  align-items: center;
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 12px;
+  opacity: 0.9;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(36px, 6vw, 64px);
+  line-height: 1.05;
+}
+
+.subtitle {
+  margin: 16px 0 0;
+  font-size: 18px;
+  line-height: 1.6;
+  color: #cbd5e1;
+  max-width: 700px;
+}
+
+.subtitle--dark { color: #475569; }
+
+.hero__actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 28px;
+  flex-wrap: wrap;
+}
+
+.button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 18px;
+  border-radius: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.button--primary {
+  background: var(--primary);
+  color: #fff;
+}
+.button--primary:hover { background: var(--primary-dark); }
+
+.button--ghost {
+  background: transparent;
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.25);
+}
+.button--ghost:hover { background: rgba(255, 255, 255, 0.08); }
+.button--full { width: 100%; }
+
+.section { padding: 72px 0; }
+.section--muted { background: var(--bg-soft); }
+.section-title {
+  margin: 0 0 16px;
+  font-size: 36px;
+}
+
+.grid {
+  display: grid;
+  gap: 24px;
+}
+.grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
+}
+
+.profile-card {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.18);
+  color: #fff;
+}
+
+.profile-card p {
+  margin: 10px 0;
+  color: #dbeafe;
+}
+
+.avatar {
+  width: 72px;
+  height: 72px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #dbeafe;
+  color: var(--primary-dark);
+  font-size: 24px;
+  font-weight: 800;
+  margin-bottom: 20px;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 0;
+  margin: 16px 0 0;
+  list-style: none;
+}
+
+.tags li {
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-weight: 700;
+}
+
+.contact-layout {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.form-card label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.form-card input,
+.form-card textarea {
+  width: 100%;
+  margin-top: 8px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid #cbd5e1;
+  font: inherit;
+}
+
+.form-card input:focus,
+.form-card textarea:focus {
+  outline: 2px solid rgba(37, 99, 235, 0.18);
+  border-color: var(--primary);
+}
+
+.result {
+  margin-top: 16px;
+  border-radius: 12px;
+  padding: 14px 16px;
+  display: none;
+  font-weight: 700;
+}
+
+.result.is-success {
+  display: block;
+  background: var(--success-bg);
+  color: var(--success-text);
+}
+
+.result.is-error {
+  display: block;
+  background: var(--error-bg);
+  color: var(--error-text);
+}
+
+@media (max-width: 900px) {
+  .hero__content,
+  .grid--2,
+  .grid--3,
+  .contact-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .section-title { font-size: 30px; }
+}

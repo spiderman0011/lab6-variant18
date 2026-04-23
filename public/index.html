@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CV Site</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div class="container hero__content">
+        <div>
+          <p class="eyebrow">Лабораторна робота №6 • Варіант 18</p>
+          <h1>Maksym Kotlovyi</h1>
+          <p class="subtitle">
+            Junior Web Developer. NestJS backend, contact form, Mailjet API,
+            public URL through Tailscale Funnel.
+          </p>
+          <div class="hero__actions">
+            <a class="button button--primary" href="#contact">Написати мені</a>
+            <a class="button button--ghost" href="#projects">Проєкти</a>
+          </div>
+        </div>
+        <div class="card profile-card">
+          <div class="avatar">MK</div>
+          <h2>Контакти</h2>
+          <p>Email: maksym.kotlovyi.dev@gmail.com</p>
+          <p>GitHub: github.com/your-profile</p>
+          <p>City: Ukraine</p>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="section">
+        <div class="container grid grid--2">
+          <article class="card">
+            <h2>Про мене</h2>
+            <p>
+              Я створюю прості, акуратні вебзастосунки: адаптивний фронтенд,
+              backend на Node.js і інтеграції з email API.
+            </p>
+          </article>
+          <article class="card">
+            <h2>Навички</h2>
+            <ul class="tags">
+              <li>HTML</li>
+              <li>CSS</li>
+              <li>JavaScript</li>
+              <li>TypeScript</li>
+              <li>NestJS</li>
+              <li>Node.js</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="section section--muted" id="projects">
+        <div class="container">
+          <h2 class="section-title">Мої проєкти</h2>
+          <div class="grid grid--3">
+            <article class="card">
+              <h3>CV Website</h3>
+              <p>Персональний сайт-резюме з контактною формою.</p>
+            </article>
+            <article class="card">
+              <h3>Node API</h3>
+              <p>REST API для обробки даних і надсилання листів.</p>
+            </article>
+            <article class="card">
+              <h3>Landing Page</h3>
+              <p>Адаптивний лендінг із чистою версткою та JavaScript.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="contact">
+        <div class="container contact-layout">
+          <div>
+            <p class="eyebrow">Contact form</p>
+            <h2 class="section-title">Зворотний зв’язок</h2>
+            <p class="subtitle subtitle--dark">
+              Заповни форму. Дані підуть на backend, а потім на твій email через
+              Mailjet API.
+            </p>
+          </div>
+
+          <form id="contactForm" class="card form-card">
+            <label>
+              Ім’я
+              <input type="text" name="name" placeholder="Ваше ім'я" required />
+            </label>
+
+            <label>
+              Email
+              <input type="email" name="email" placeholder="your@email.com" required />
+            </label>
+
+            <label>
+              Тема
+              <input type="text" name="subject" placeholder="Тема листа" required />
+            </label>
+
+            <label>
+              Повідомлення
+              <textarea name="message" rows="6" placeholder="Ваше повідомлення" required></textarea>
+            </label>
+
+            <button type="submit" class="button button--primary button--full">
+              Надіслати повідомлення
+            </button>
+
+            <div id="result" class="result" aria-live="polite"></div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <script src="/script.js"></script>
+  </body>
+</html>
